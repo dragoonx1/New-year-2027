@@ -4,132 +4,155 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy New Year My Love ❤️</title>
+<title>Happy New Year 2027 ❤️</title>
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;min-height:100vh;
- background:radial-gradient(circle,#24202a,#08080d 70%);
- color:white;text-align:center;
- font-family:Georgia,serif;
- display:flex;align-items:center;justify-content:center;
- overflow:hidden;
+ background:linear-gradient(145deg,#08080c,#19151b,#08080c);
+ color:white;font-family:Georgia,serif;
+ display:flex;justify-content:center;align-items:center;
+ text-align:center;overflow:hidden;
 }
-.card{padding:25px;width:95%;max-width:550px;position:relative;z-index:2}
-.small{letter-spacing:5px;color:#d8bd86;font:12px Arial}
-h1{font-size:48px;font-weight:normal}
-.gold{color:#e7c98e}
-.timer{display:flex;justify-content:center;gap:15px;margin:35px 0}
-.unit{font:35px Arial}
-.unit small{display:block;font-size:10px;color:#b7a98d;margin-top:8px}
-#blast{font:100px Arial;display:none}
-#final{display:none;animation:show 2s ease}
-#final h2{font-size:48px;color:#f3d69c;font-weight:normal}
-#final p{font:16px/1.8 Arial;color:#eee}
+.card{width:95%;max-width:500px;padding:25px;z-index:2}
+.tag{color:#d9b878;letter-spacing:5px;font:12px Arial}
+h1{font-size:55px;font-weight:normal;line-height:1.1}
+.gold{color:#e9cb91}
+.timer{display:flex;justify-content:center;gap:17px;margin:35px 0}
+.unit{font:32px Arial;color:#f5d9a2}
+.unit small{display:block;font-size:10px;color:#aaa;margin-top:8px}
 button{
- background:transparent;color:#e8d19e;
- border:1px solid #c4a66d;border-radius:30px;
- padding:13px 25px;margin-top:20px
+ padding:14px 25px;border:1px solid #d2b477;
+ color:#f2d8a6;background:transparent;
+ border-radius:30px;margin-top:20px
 }
+#count{display:none;font:110px Arial;color:#f3d39b}
+#surprise{display:none}
+#surprise h2{font-size:48px;color:#f1d39c;font-weight:normal}
+#surprise p{font:16px/1.8 Arial;color:#eee}
 canvas{position:fixed;inset:0;pointer-events:none}
-@keyframes show{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
 </style>
 </head>
 <body>
-<canvas id="sky"></canvas>
+<canvas id="fireworks"></canvas>
 <div class="card">
-<div class="small">A SPECIAL SURPRISE FOR YOU</div>
-<h1>NEW YEAR<br><span class="gold">2027</span></h1>
-<p style="color:#aaa;letter-spacing:3px">A NEW YEAR • A NEW BEGINNING</p>
+<div class="tag">A SPECIAL MOMENT FOR YOU</div>
+<h1>HAPPY<br><span class="gold">NEW YEAR</span><br>2027</h1>
+<p style="letter-spacing:3px;color:#aaa">A NEW CHAPTER BEGINS</p>
 
 <div class="timer" id="timer">
 <div class="unit" id="days">00<small>DAYS</small></div>
 <div class="unit" id="hours">00<small>HOURS</small></div>
-<div class="unit" id="mins">00<small>MINUTES</small></div>
-<div class="unit" id="secs">00<small>SECONDS</small></div>
+<div class="unit" id="minutes">00<small>MINUTES</small></div>
+<div class="unit" id="seconds">00<small>SECONDS</small></div>
 </div>
 
-<div id="blast">3</div>
+<div id="count">3</div>
 
-<div id="final">
-<div class="small">MY WORLD, MY LOVE</div>
-<h2>HAPPY<br>NEW YEAR ❤️</h2>
-<h2 style="font-size:38px">MITA</h2>
-<p>Every new year is beautiful,<br>but having you makes my life special.<br>
-May all your dreams come true.<br>
-I LOVE YOU FOREVER ❤️</p>
-<div class="small">WITH LOVE, RAHUL</div>
+<div id="surprise">
+<div class="tag">MY FAVOURITE PERSON ❤️</div>
+<h2>HAPPY NEW YEAR</h2>
+<h2 style="font-size:40px">MITA ❤️</h2>
+<p>
+You are my favourite part of every year.<br>
+May your life be filled with happiness,<br>
+love, laughter and beautiful memories.<br>
+I LOVE YOU FOREVER!
+</p>
+<div class="tag">WITH LOVE, RAHUL</div>
 </div>
-<button id="sound">ENABLE SOUND 🔊</button>
+
+<button id="sound">🔊 ENABLE SOUND</button>
 </div>
 
 <script>
 const target=new Date("2027-01-01T00:00:00+05:30").getTime();
-let audio;
+let audio=null,finished=false;
+
 document.getElementById("sound").onclick=()=>{
  audio=new(window.AudioContext||window.webkitAudioContext)();
  audio.resume();
- document.getElementById("sound").innerText="SOUND ENABLED ✓";
+ document.getElementById("sound").innerText="SOUND ON ✓";
 };
-function beep(f){
+
+function beep(freq){
  if(!audio)return;
- let o=audio.createOscillator(),g=audio.createGain();
- o.frequency.value=f;o.connect(g);g.connect(audio.destination);
- g.gain.value=.12;o.start();
- g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.4);
- o.stop(audio.currentTime+.4);
+ let o=audio.createOscillator();
+ let g=audio.createGain();
+ o.frequency.value=freq;
+ g.gain.value=.15;
+ o.connect(g);g.connect(audio.destination);
+ o.start();
+ g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.5);
+ o.stop(audio.currentTime+.5);
 }
-let done=false;
+
 function update(){
  let left=target-Date.now();
  if(left>0){
  let s=Math.floor(left/1000);
  document.getElementById("days").innerHTML=Math.floor(s/86400)+"<small>DAYS</small>";
  document.getElementById("hours").innerHTML=Math.floor(s%86400/3600)+"<small>HOURS</small>";
- document.getElementById("mins").innerHTML=Math.floor(s%3600/60)+"<small>MINUTES</small>";
- document.getElementById("secs").innerHTML=s%60+"<small>SECONDS</small>";
- }else if(!done){
- done=true;
+ document.getElementById("minutes").innerHTML=Math.floor(s%3600/60)+"<small>MINUTES</small>";
+ document.getElementById("seconds").innerHTML=s%60+"<small>SECONDS</small>";
+ }else if(!finished){
+ finished=true;
  document.getElementById("timer").style.display="none";
- let b=document.getElementById("blast"),n=3;
- b.style.display="block";b.innerText=n;
+ let count=3;
+ let el=document.getElementById("count");
+ el.style.display="block";
+ el.innerText=count;
  let t=setInterval(()=>{
- beep(500+n*100);n--;
- if(n>0)b.innerText=n;
+ beep(400+count*150);
+ count--;
+ if(count>0)el.innerText=count;
  else{
- clearInterval(t);b.style.display="none";
- document.getElementById("final").style.display="block";
- fireworks();
+ clearInterval(t);
+ el.style.display="none";
+ document.getElementById("surprise").style.display="block";
+ launch();
  }
  },1000);
  }
 }
-setInterval(update,250);update();
+setInterval(update,250);
+update();
 
-const c=document.getElementById("sky"),ctx=c.getContext("2d");
-function size(){c.width=innerWidth;c.height=innerHeight}
-size();onresize=size;
-let parts=[];
-function fireworks(){
- for(let k=0;k<12;k++){
- let x=Math.random()*c.width,y=Math.random()*c.height*.65;
- for(let i=0;i<65;i++){
- let a=Math.random()*Math.PI*2,v=1+Math.random()*5;
- parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:70});
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+let particles=[];
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+function launch(){
+ for(let k=0;k<15;k++){
+ let x=Math.random()*canvas.width;
+ let y=Math.random()*canvas.height*.7;
+ for(let i=0;i<55;i++){
+ let a=Math.random()*Math.PI*2;
+ let v=1+Math.random()*5;
+ particles.push({
+ x,y,vx:Math.cos(a)*v,
+ vy:Math.sin(a)*v,life:75
+ });
  }
  }
 }
-function draw(){
- ctx.clearRect(0,0,c.width,c.height);
- parts=parts.filter(p=>p.life-->0);
- parts.forEach(p=>{
- p.x+=p.vx;p.y+=p.vy;p.vy+=.04;
- ctx.fillStyle="rgba(235,195,120,"+p.life/70+")";
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles=particles.filter(p=>p.life>0);
+ particles.forEach(p=>{
+ p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.life--;
+ ctx.fillStyle="rgba(239,195,120,"+p.life/75+")";
  ctx.fillRect(p.x,p.y,3,3);
  });
- requestAnimationFrame(draw);
+ requestAnimationFrame(animate);
 }
-draw();
+animate();
 </script>
 </body>
 </html>
