@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year My Love ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:radial-gradient(circle,#24202a,#08080d 70%);
+ color:white;text-align:center;
+ font-family:Georgia,serif;
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;
+}
+.card{padding:25px;width:95%;max-width:550px;position:relative;z-index:2}
+.small{letter-spacing:5px;color:#d8bd86;font:12px Arial}
+h1{font-size:48px;font-weight:normal}
+.gold{color:#e7c98e}
+.timer{display:flex;justify-content:center;gap:15px;margin:35px 0}
+.unit{font:35px Arial}
+.unit small{display:block;font-size:10px;color:#b7a98d;margin-top:8px}
+#blast{font:100px Arial;display:none}
+#final{display:none;animation:show 2s ease}
+#final h2{font-size:48px;color:#f3d69c;font-weight:normal}
+#final p{font:16px/1.8 Arial;color:#eee}
+button{
+ background:transparent;color:#e8d19e;
+ border:1px solid #c4a66d;border-radius:30px;
+ padding:13px 25px;margin-top:20px
+}
+canvas{position:fixed;inset:0;pointer-events:none}
+@keyframes show{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="card">
+<div class="small">A SPECIAL SURPRISE FOR YOU</div>
+<h1>NEW YEAR<br><span class="gold">2027</span></h1>
+<p style="color:#aaa;letter-spacing:3px">A NEW YEAR • A NEW BEGINNING</p>
+
+<div class="timer" id="timer">
+<div class="unit" id="days">00<small>DAYS</small></div>
+<div class="unit" id="hours">00<small>HOURS</small></div>
+<div class="unit" id="mins">00<small>MINUTES</small></div>
+<div class="unit" id="secs">00<small>SECONDS</small></div>
+</div>
+
+<div id="blast">3</div>
+
+<div id="final">
+<div class="small">MY WORLD, MY LOVE</div>
+<h2>HAPPY<br>NEW YEAR ❤️</h2>
+<h2 style="font-size:38px">MITA</h2>
+<p>Every new year is beautiful,<br>but having you makes my life special.<br>
+May all your dreams come true.<br>
+I LOVE YOU FOREVER ❤️</p>
+<div class="small">WITH LOVE, RAHUL</div>
+</div>
+<button id="sound">ENABLE SOUND 🔊</button>
+</div>
+
+<script>
+const target=new Date("2027-01-01T00:00:00+05:30").getTime();
+let audio;
+document.getElementById("sound").onclick=()=>{
+ audio=new(window.AudioContext||window.webkitAudioContext)();
+ audio.resume();
+ document.getElementById("sound").innerText="SOUND ENABLED ✓";
+};
+function beep(f){
+ if(!audio)return;
+ let o=audio.createOscillator(),g=audio.createGain();
+ o.frequency.value=f;o.connect(g);g.connect(audio.destination);
+ g.gain.value=.12;o.start();
+ g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.4);
+ o.stop(audio.currentTime+.4);
+}
+let done=false;
+function update(){
+ let left=target-Date.now();
+ if(left>0){
+ let s=Math.floor(left/1000);
+ document.getElementById("days").innerHTML=Math.floor(s/86400)+"<small>DAYS</small>";
+ document.getElementById("hours").innerHTML=Math.floor(s%86400/3600)+"<small>HOURS</small>";
+ document.getElementById("mins").innerHTML=Math.floor(s%3600/60)+"<small>MINUTES</small>";
+ document.getElementById("secs").innerHTML=s%60+"<small>SECONDS</small>";
+ }else if(!done){
+ done=true;
+ document.getElementById("timer").style.display="none";
+ let b=document.getElementById("blast"),n=3;
+ b.style.display="block";b.innerText=n;
+ let t=setInterval(()=>{
+ beep(500+n*100);n--;
+ if(n>0)b.innerText=n;
+ else{
+ clearInterval(t);b.style.display="none";
+ document.getElementById("final").style.display="block";
+ fireworks();
+ }
+ },1000);
+ }
+}
+setInterval(update,250);update();
+
+const c=document.getElementById("sky"),ctx=c.getContext("2d");
+function size(){c.width=innerWidth;c.height=innerHeight}
+size();onresize=size;
+let parts=[];
+function fireworks(){
+ for(let k=0;k<12;k++){
+ let x=Math.random()*c.width,y=Math.random()*c.height*.65;
+ for(let i=0;i<65;i++){
+ let a=Math.random()*Math.PI*2,v=1+Math.random()*5;
+ parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:70});
+ }
+ }
+}
+function draw(){
+ ctx.clearRect(0,0,c.width,c.height);
+ parts=parts.filter(p=>p.life-->0);
+ parts.forEach(p=>{
+ p.x+=p.vx;p.y+=p.vy;p.vy+=.04;
+ ctx.fillStyle="rgba(235,195,120,"+p.life/70+")";
+ ctx.fillRect(p.x,p.y,3,3);
+ });
+ requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
